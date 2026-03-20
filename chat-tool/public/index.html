@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Real-time chat application">
+  <meta name="theme-color" content="#007aff">
+  <title>Chat</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <!-- Join Screen -->
+    <div id="join-screen" class="screen active">
+      <div class="join-wrapper">
+        <div class="join-card">
+          <div class="app-brand">
+            <div class="brand-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h1>Chat</h1>
+            <p>Connect with friends</p>
+          </div>
+          
+          <form id="join-form" class="join-form">
+            <div class="input-wrapper">
+              <input 
+                type="text" 
+                id="username-input" 
+                placeholder="Your name" 
+                maxlength="20" 
+                autocomplete="off"
+                required
+              >
+            </div>
+            <button type="submit" class="btn-primary">
+              <span>Get Started</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </form>
+          
+          <div class="join-status">
+            <span class="status-dot"></span>
+            <span>Ready</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="chat-screen" class="screen">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="user-profile">
+            <div class="avatar" id="current-user-avatar">?</div>
+            <div class="user-info">
+              <span class="username" id="current-username">Guest</span>
+              <span class="status-text">Online</span>
+            </div>
+          </div>
+          <button class="btn-icon" id="edit-username-btn" title="Edit name">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-content">
+          <div class="section">
+            <h3 class="section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+              Online
+              <span class="badge" id="users-count">0</span>
+            </h3>
+            <ul class="users-list" id="users-list"></ul>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="btn-icon" id="toggle-theme-btn" title="Toggle theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button class="btn-icon danger" id="clear-chat-btn" title="Clear chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Chat -->
+      <main class="chat-main">
+        <header class="chat-header">
+          <button class="btn-icon mobile-menu-btn" id="mobile-menu-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="chat-info">
+            <h2>Group Chat</h2>
+            <p id="connection-status">
+              <span class="status-dot connected"></span>
+              <span class="status-text">Connected</span>
+            </p>
+          </div>
+          <span class="unread-badge" id="unread-badge">0</span>
+        </header>
+
+        <div class="messages-container" id="messages-container">
+          <div class="messages-list" id="messages-list">
+            <div class="empty-state">
+              <div class="avatar-large">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <h3>No messages yet</h3>
+              <p>Be the first to say something!</p>
+            </div>
+          </div>
+          <div class="typing-indicator" id="typing-indicator">
+            <div class="typing-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="typing-text" id="typing-text">Someone is typing</span>
+          </div>
+        </div>
+
+        <form class="message-form" id="message-form">
+          <button type="button" class="btn-icon" id="emoji-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+              <line x1="9" y1="9" x2="9.01" y2="9"></line>
+              <line x1="15" y1="9" x2="15.01" y2="9"></line>
+            </svg>
+          </button>
+          <div class="input-wrapper message-input-wrapper">
+            <input 
+              type="text" 
+              id="message-input" 
+              placeholder="Message" 
+              maxlength="1000"
+              autocomplete="off"
+            >
+          </div>
+          <button type="submit" class="btn-send" id="send-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </main>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Edit Username Modal -->
+    <div class="modal" id="edit-username-modal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <h3>Change Name</h3>
+        <form id="edit-username-form">
+          <div class="input-wrapper">
+            <input 
+              type="text" 
+              id="edit-username-input" 
+              placeholder="Your name" 
+              maxlength="20"
+              required
+            >
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="cancel-edit-username">Cancel</button>
+            <button type="submit" class="btn-primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Reaction Picker -->
+    <div class="reaction-picker" id="reaction-picker">
+      <button class="reaction-btn" data-reaction="👍">👍</button>
+      <button class="reaction-btn" data-reaction="❤️">❤️</button>
+      <button class="reaction-btn" data-reaction="😂">😂</button>
+      <button class="reaction-btn" data-reaction="😮">😮</button>
+      <button class="reaction-btn" data-reaction="😢">😢</button>
+      <button class="reaction-btn" data-reaction="🔥">🔥</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
